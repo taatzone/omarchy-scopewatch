@@ -1,0 +1,109 @@
+OK	hackerone
+OK	bugcrowd
+OK	intigriti
+OK	yeswehack
+NEW	782
+LAST	1797667212
+KNOWN	48193
+--8<--
+1797667212	bugcrowd	Mattermost Public Bug Bounty Engagement	https://bugcrowd.com/engagements/mattermost-mbb-public	https://github.com/mattermost/mattermost	api	1	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	agentos-dr.fiserv.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	agentos-ul.fiserv.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	agentos.fiserv.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	atmcommander-uat.fiserv.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bankinghub-aws-cert.fiservapis.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bankinghub-aws-dev.fiservapis.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bankinghub-aws-qa.fiservapis.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bankinghub-aws-test.fiservapis.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bankinghub-aws.fiservapis.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bda-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bda.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	beachbody-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	beachbody.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bearcom-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bearcom.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	beckman-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	beckman.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	berry-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	berry.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bhughes-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bhughes.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	billtrust.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	billtrustgw-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	billtrustgw.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	billtrustgw.prinpay.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bimba-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bimba.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bioscience-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bioscience.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bitzer.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	blackthorn.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bluebonnet-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bluebonnet.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bobs-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bobs-uat.prinpay.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bobs.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bobs.prinpay.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	boeing-uat.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	boeing.cardconnect.com	URL	0	0
+1797667212	hackerone	Fiserv	https://hackerone.com/fiserv	bolt-uat.cardpointe.com	URL	0	0
+1797667212	hackerone	John Deere	https://hackerone.com/john-deere	api-lotus.deere.com	URL	0	0
+1797667212	hackerone	John Deere	https://hackerone.com/john-deere	dcemsappmw-dev.deere.com	URL	0	0
+1797667212	hackerone	John Deere	https://hackerone.com/john-deere	pegacsfscert.deere.com	URL	0	0
+1797667212	hackerone	Stripe	https://hackerone.com/stripe	*.link.com	WILDCARD	1	0
+1797667212	hackerone	Stripe	https://hackerone.com/stripe	app.link.com	URL	1	0
+1797667212	hackerone	Stripe	https://hackerone.com/stripe	app.onelink.com	URL	1	0
+1797667212	hackerone	Stripe	https://hackerone.com/stripe	crypto.link.com	URL	1	0
+1797667212	hackerone	Stripe	https://hackerone.com/stripe	link.com	URL	1	0
+1797667212	hackerone	Visa	https://hackerone.com/visa	https://ebctest.cybersource.com/oauth	URL	1	0
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.as-nmt.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.asadcdn.com	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.auth.bild.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.autobild.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.bild.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.bild.design	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.bild.tv	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.bz-berlin.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.computerbild.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.ein-herz-fuer-kinder.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.fitbook.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.germany.politico.eu	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.hey.bild.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.myhomebook.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.petbook-magazine.com/	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.petbook.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.sportbild.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.spring-media.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.springtools.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.stylebook.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.techbook.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.travelbook.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.welt.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	*.wissen-sie-mehr.de	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	18.184.198.198, 18.185.214.59, 18.194.109.179, 3.121.117.72, 3.121.138.10, 3.121.138.128, 3.121.138.134, 3.121.138.170, 3.121.138.33, 3.121.138.43, 3.124.248.208, 35.156.137.39	iprange	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	adtechnology.axelspringer.com	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	bild.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	cancellation.prod.ps.welt.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	dealer.prod.ps.axelspringer.de/purchases/*	wildcard	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	digital.welt.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	editorial.one	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	epaper.welt.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	go.welt.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	m.bild.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	meinkonto.bild.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	newsos.com	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	politico.eu	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	signin.auth.welt.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	technik.autobild.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	technik.beta.autobild.de	url	1	1
+1797667212	intigriti	Axel Springer National Media & Tech	https://www.intigriti.com/programs/axelspringerse/nmt/detail	welt.de	url	1	1
+1797667212	intigriti	Fing Bug Bounty Program	https://www.intigriti.com/programs/lansweeper/fing/detail	Fing desktop	url	1	1
+1797667212	intigriti	Fing Bug Bounty Program	https://www.intigriti.com/programs/lansweeper/fing/detail	app.fing.com	url	1	1
+1797667212	intigriti	Fing Bug Bounty Program	https://www.intigriti.com/programs/lansweeper/fing/detail	service.fing.com	url	1	1
+1797667212	intigriti	Fing Bug Bounty Program	https://www.intigriti.com/programs/lansweeper/fing/detail	www.fing.com*	wildcard	1	1
+1797667212	intigriti	Salto Home Solutions	https://www.intigriti.com/programs/saltosystems/saltohomesolutions/detail	Danalock Android	android	1	1
+1797667212	intigriti	Salto Home Solutions	https://www.intigriti.com/programs/saltosystems/saltohomesolutions/detail	Danalock IOS	ios	1	1
+1797667212	intigriti	Salto Home Solutions	https://www.intigriti.com/programs/saltosystems/saltohomesolutions/detail	https://api.danalock.com/swagger/index.html	url	1	1
+1797667212	intigriti	Salto Home Solutions	https://www.intigriti.com/programs/saltosystems/saltohomesolutions/detail	https://danalock.com/	url	1	1
+1797667212	intigriti	Salto Home Solutions	https://www.intigriti.com/programs/saltosystems/saltohomesolutions/detail	https://staging.airbnb.danalock.com/login	url	1	1
+1797667212	intigriti	Salto Home Solutions	https://www.intigriti.com/programs/saltosystems/saltohomesolutions/detail	staging.api.danalock.com	url	1	1

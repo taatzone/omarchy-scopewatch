@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.taatzone.scopewatch",
+  "name": "Scope Watch",
+  "version": "1.0.0",
+  "author": "taatzone",
+  "license": "MIT",
+  "description": "For bug bounty hunters: stays out of the bar until a HackerOne, Bugcrowd, Intigriti or YesWeHack program adds new targets to its scope, or a new program opens, so you can be the first one testing them.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Scope Watch",
+    "description": "For bug bounty hunters: stays out of the bar until a HackerOne, Bugcrowd, Intigriti or YesWeHack program adds new targets to its scope, or a new program opens, so you can be the first one testing them.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
