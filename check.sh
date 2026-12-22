@@ -34,15 +34,28 @@ max_inbox=20000
 
 d="${XDG_STATE_HOME:-$HOME/.local/state}/io.github.taatzone.scopewatch"
 mkdir -p -- "$d" || exit 0
-exec 9>"$d/lock"
+# Every write below lands in a folder made by mktemp inside $d and is then
+# renamed into place, and the lock is taken on $d itself, so nothing is ever
+# opened for writing at a predictable path that a planted link could point
+# somewhere else. $d must be a real folder of the user's own.
+[[ -d $d && ! -L $d && -O $d ]] || exit 0
+exec 9<"$d" || exit 0
 flock -w 200 9 || exit 0
+rm -f -- "$d/lock"   # the lock file older versions used
+find "$d" -mindepth 1 -maxdepth 1 -name '.tmp.*' -mmin +60 -exec rm -rf -- {} + 2>/dev/null
+
+# Pause checks, as the widget saved it: when paused, nothing is downloaded,
+# whatever mode the widget asked for (it may ask before it has read this).
+if [[ -f $d/settings.json ]] && head -c 65536 -- "$d/settings.json" | jq -e '.paused == true' >/dev/null 2>&1; then
+  mode=read
+fi
 
 now=$(date +%s)
 last=$(head -c 20 -- "$d/last" 2>/dev/null)
 [[ $last =~ ^[0-9]+$ ]] || last=0
 
 if [[ $mode == "force" ]] || { [[ $mode == "auto" ]] && (( now - last >= min_age )); }; then
-  t=$(mktemp -d) || exit 0
+  t=$(mktemp -d -- "$d/.tmp.XXXXXXXX") || exit 0
   trap 'rm -rf -- "$t"' EXIT
   ok=()
   for p in "${platforms[@]}"; do
@@ -91,10 +104,10 @@ if [[ $mode == "force" ]] || { [[ $mode == "auto" ]] && (( now - last >= min_age
         print "NEW", fresh + 0
       }' "$seen" "$t/now"
     touch -- "$t/new" "$t/seen"
-    LC_ALL=C sort -o "$t/seen" -- "$t/seen" && mv -f -- "$t/seen" "$d/seen.tsv"
+    LC_ALL=C sort -o "$t/seen" -- "$t/seen" && mv -f -T -- "$t/seen" "$d/seen.tsv"
     { [[ -f $d/inbox.tsv ]] && LC_ALL=C awk -F '\t' -v cut=$((now - inbox_days * 86400)) '$1 ~ /^[0-9]+$/ && $1 >= cut' "$d/inbox.tsv"
-      cat -- "$t/new"; } | tail -n "$max_inbox" > "$t/inbox" && mv -f -- "$t/inbox" "$d/inbox.tsv"
-    printf '%s\n' "$now" > "$d/last"
+      cat -- "$t/new"; } | tail -n "$max_inbox" > "$t/inbox" && mv -f -T -- "$t/inbox" "$d/inbox.tsv"
+    printf '%s\n' "$now" > "$t/last" && mv -f -T -- "$t/last" "$d/last"
     last=$now
   fi
 fi

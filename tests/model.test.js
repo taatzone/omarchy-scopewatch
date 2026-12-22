@@ -369,4 +369,44 @@ test("the extractor reads the real platform files", () => {
   }
 })
 
+test("paused: no download at all, whatever mode is asked for", () => {
+  const dir = sandbox()
+  serveAll(dir)
+  const sd = path.join(dir, "state", "io.github.taatzone.scopewatch")
+  fs.mkdirSync(sd, { recursive: true })
+  fs.writeFileSync(path.join(sd, "settings.json"), M.settingsJson(Object.assign(M.parseSettings(""), { paused: true })) + "\n")
+  for (const mode of ["auto", "force"]) {
+    const o = M.parseOutput(check(dir, mode))
+    assert.strictEqual(o.ok.length + o.failed.length, 0, mode)
+  }
+  assert.ok(!fs.existsSync(path.join(dir, "calls")), "curl was never run")
+  // unpaused, it downloads again
+  fs.writeFileSync(path.join(sd, "settings.json"), M.settingsJson(M.parseSettings("")) + "\n")
+  assert.strictEqual(M.parseOutput(check(dir, "force")).ok.length, 4)
+})
+
+test("links planted at the paths it writes are replaced, never written through", () => {
+  const dir = sandbox()
+  serveAll(dir)
+  const sd = path.join(dir, "state", "io.github.taatzone.scopewatch")
+  fs.mkdirSync(sd, { recursive: true })
+  const victim = path.join(dir, "victim")
+  fs.writeFileSync(victim, "precious\n")
+  for (const name of ["lock", "last", "seen.tsv", "inbox.tsv", "settings.json.tmp"]) fs.symlinkSync(victim, path.join(sd, name))
+  const o = M.parseOutput(check(dir, "force"))
+  assert.strictEqual(o.ok.length, 4)
+  assert.strictEqual(fs.readFileSync(victim, "utf8"), "precious\n")
+  for (const name of ["last", "seen.tsv", "inbox.tsv"]) assert.ok(!fs.lstatSync(path.join(sd, name)).isSymbolicLink(), name)
+  assert.throws(() => fs.lstatSync(path.join(sd, "lock")), "old lock link removed")
+  assert.deepStrictEqual(fs.readdirSync(sd).filter(n => n.startsWith(".tmp.")), [], "no temp folder left")
+  // a state folder that is itself a link is refused
+  const dir2 = sandbox()
+  serveAll(dir2)
+  fs.mkdirSync(path.join(dir2, "state"))
+  fs.mkdirSync(path.join(dir2, "elsewhere"))
+  fs.symlinkSync(path.join(dir2, "elsewhere"), path.join(dir2, "state", "io.github.taatzone.scopewatch"))
+  assert.strictEqual(check(dir2, "force"), "")
+  assert.deepStrictEqual(fs.readdirSync(path.join(dir2, "elsewhere")), [])
+})
+
 console.log(passed + " tests passed")

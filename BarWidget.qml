@@ -89,16 +89,33 @@ BarWidget {
           root.peersStale = false
           root.broadcast("reload")
         }
+        // The first read gave the saved settings: only now may it go online.
+        if (root.starting) {
+          root.starting = false
+          if (!r.settings.paused) root.run("auto")
+        }
       }
     }
-    onExited: root.checking = false
+    onExited: {
+      root.checking = false
+      if (root.queued !== "") {
+        var q = root.queued
+        root.queued = ""
+        Qt.callLater(function() { root.run(q) })
+      }
+    }
   }
   property bool peersStale: false
+  property bool starting: true
+  property string queued: ""
 
   // mode: "auto" downloads if the last check is old enough, "force" now,
   // "read" only reads what's saved.
   function run(mode) {
-    if (checkProcess.running) return
+    if (checkProcess.running) {
+      if (mode !== "read") root.queued = mode
+      return
+    }
     var m = mode !== "read" && root.prefs.paused ? "read" : mode
     root.checking = m !== "read"
     root.peersStale = m !== "read"
@@ -109,11 +126,13 @@ BarWidget {
   Timer {
     interval: Model.INTERVAL * 60000
     repeat: true
-    running: !root.prefs.paused
+    running: !root.prefs.paused && !root.starting
     onTriggered: root.run("auto")
   }
 
-  Component.onCompleted: run("auto")
+  // Starts with a read only: until the saved settings are in, it can't
+  // know whether checks are paused. (check.sh also refuses when paused.)
+  Component.onCompleted: run("read")
   onPopupOpenChanged: if (popupOpen) run("read")
 
   // ---- Settings: written whole, as JSON from Model.settingsJson, passed as
@@ -129,7 +148,10 @@ BarWidget {
     root.prefs = next
     saveProcess.command = ["timeout", "-k", "1", "8", "sh", "-c",
       "d=\"${XDG_STATE_HOME:-$HOME/.local/state}/io.github.taatzone.scopewatch\"; " +
-      "mkdir -p -- \"$d\" && printf '%s\\n' \"$1\" > \"$d/settings.json.tmp\" && mv -f -- \"$d/settings.json.tmp\" \"$d/settings.json\"",
+      // mktemp makes a new file (O_EXCL, mode 600) with a random name, so a
+      // link planted at a known temporary path can't redirect the write.
+      "mkdir -p -- \"$d\" && t=$(mktemp -- \"$d/.settings.json.XXXXXXXX\") || exit 1; " +
+      "if printf '%s\\n' \"$1\" > \"$t\" && mv -f -T -- \"$t\" \"$d/settings.json\"; then exit 0; fi; rm -f -- \"$t\"; exit 1",
       "sh", Model.settingsJson(next)]
     saveProcess.running = true
   }
