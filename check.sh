@@ -6,6 +6,7 @@
 #   check.sh auto  <min-age-seconds>   download if the last check is older
 #   check.sh force                     download now
 #   check.sh read                      only print what's saved (no network)
+#   check.sh save  <json>              save the widget's settings, print nothing
 #
 # It talks to one fixed HTTPS address and nothing else. Nothing downloaded is
 # ever run: jq reads it as data and the rows only pass through sort and awk.
@@ -14,7 +15,7 @@
 #   seen.tsv       every target seen in the last 90 days, with the day
 #   inbox.tsv      new targets from the last 30 days, with when they appeared
 #   last           when the last download worked
-#   settings.json  written by the widget
+#   settings.json  the widget's settings
 #
 # Prints status lines, then a line "--8<--", then the inbox.
 set -u -o pipefail
@@ -33,12 +34,26 @@ inbox_days=30
 max_inbox=20000
 
 d="${XDG_STATE_HOME:-$HOME/.local/state}/io.github.taatzone.scopewatch"
-mkdir -p -- "$d" || exit 0
-# Every write below lands in a folder made by mktemp inside $d and is then
-# renamed into place, and the lock is taken on $d itself, so nothing is ever
-# opened for writing at a predictable path that a planted link could point
-# somewhere else. $d must be a real folder of the user's own.
-[[ -d $d && ! -L $d && -O $d ]] || exit 0
+refused=0; [[ $mode == "save" ]] && refused=1
+mkdir -p -- "$d" && cd -P -- "$d" || exit "$refused"
+# $d must be a real folder of the user's own. The script has moved into it
+# and checks that this is where it is, and from here on uses only ".", so a
+# link in its place, planted before or meanwhile, can't send a write
+# elsewhere. Every write goes to a new file or folder made by mktemp and is
+# then renamed into place, and the lock is taken on the folder itself, so
+# nothing is ever opened for writing at a predictable path.
+[[ ! -L $d && . -ef $d && -O . ]] || exit "$refused"
+d=.
+
+# The settings, as JSON from Model.settingsJson. This doesn't wait for the
+# lock: a download may hold it for minutes, and the rename is atomic.
+if [[ $mode == "save" ]]; then
+  t=$(mktemp -- "$d/.settings.json.XXXXXXXX") || exit 1
+  if printf '%s\n' "${2:-}" > "$t" && mv -f -T -- "$t" "$d/settings.json"; then exit 0; fi
+  rm -f -- "$t"
+  exit 1
+fi
+
 exec 9<"$d" || exit 0
 flock -w 200 9 || exit 0
 rm -f -- "$d/lock"   # the lock file older versions used

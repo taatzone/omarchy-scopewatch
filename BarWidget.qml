@@ -135,8 +135,8 @@ BarWidget {
   Component.onCompleted: run("read")
   onPopupOpenChanged: if (popupOpen) run("read")
 
-  // ---- Settings: written whole, as JSON from Model.settingsJson, passed as
-  // an argument and never spliced into the script.
+  // ---- Settings: written whole by check.sh, which checks the state folder
+  // first. The JSON from Model.settingsJson is passed as an argument.
 
   Process {
     id: saveProcess
@@ -146,13 +146,7 @@ BarWidget {
 
   function save(next) {
     root.prefs = next
-    saveProcess.command = ["timeout", "-k", "1", "8", "sh", "-c",
-      "d=\"${XDG_STATE_HOME:-$HOME/.local/state}/io.github.taatzone.scopewatch\"; " +
-      // mktemp makes a new file (O_EXCL, mode 600) with a random name, so a
-      // link planted at a known temporary path can't redirect the write.
-      "mkdir -p -- \"$d\" && t=$(mktemp -- \"$d/.settings.json.XXXXXXXX\") || exit 1; " +
-      "if printf '%s\\n' \"$1\" > \"$t\" && mv -f -T -- \"$t\" \"$d/settings.json\"; then exit 0; fi; rm -f -- \"$t\"; exit 1",
-      "sh", Model.settingsJson(next)]
+    saveProcess.command = ["timeout", "-k", "1", "8", "bash", root.script, "save", Model.settingsJson(next)]
     saveProcess.running = true
   }
 

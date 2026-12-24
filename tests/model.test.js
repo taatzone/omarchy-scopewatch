@@ -409,4 +409,36 @@ test("links planted at the paths it writes are replaced, never written through",
   assert.deepStrictEqual(fs.readdirSync(path.join(dir2, "elsewhere")), [])
 })
 
+test("settings are saved by check.sh, never through a planted link", () => {
+  const save = (dir, json) => cp.spawnSync(path.join(ROOT, "check.sh"), ["save", json], {
+    encoding: "utf8", env: { PATH: process.env.PATH, XDG_STATE_HOME: path.join(dir, "state"), HOME: dir } })
+  const name = "io.github.taatzone.scopewatch"
+  const json = M.settingsJson(Object.assign(M.parseSettings(""), { paused: true }))
+  // a fresh start: the folder is made, and nothing is printed or left behind
+  const dir = sandbox()
+  let r = save(dir, json)
+  assert.deepStrictEqual([r.status, r.stdout], [0, ""])
+  const sd = path.join(dir, "state", name)
+  assert.deepStrictEqual(fs.readdirSync(sd), ["settings.json"])
+  assert.strictEqual(M.parseOutput(check(dir, "read")).settings.paused, true)
+  // settings.json itself a link: replaced, not followed
+  const victim = path.join(dir, "victim")
+  fs.writeFileSync(victim, "precious\n")
+  fs.rmSync(path.join(sd, "settings.json"))
+  fs.symlinkSync(victim, path.join(sd, "settings.json"))
+  assert.strictEqual(save(dir, json).status, 0)
+  assert.strictEqual(fs.readFileSync(victim, "utf8"), "precious\n")
+  assert.ok(!fs.lstatSync(path.join(sd, "settings.json")).isSymbolicLink())
+  // the state folder a link: refused, and the settings.json it leads to is safe
+  const dir2 = sandbox()
+  const other = path.join(dir2, "other-app")
+  fs.mkdirSync(path.join(dir2, "state"))
+  fs.mkdirSync(other)
+  fs.writeFileSync(path.join(other, "settings.json"), "precious\n")
+  fs.symlinkSync(other, path.join(dir2, "state", name))
+  assert.strictEqual(save(dir2, json).status, 1)
+  assert.strictEqual(fs.readFileSync(path.join(other, "settings.json"), "utf8"), "precious\n")
+  assert.deepStrictEqual(fs.readdirSync(other), ["settings.json"])
+})
+
 console.log(passed + " tests passed")
